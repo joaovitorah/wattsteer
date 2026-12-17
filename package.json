@@ -1,0 +1,52 @@
+{
+  "name": "wattsteer-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "WattSteer — renewable curtailment intelligence for the Brazilian grid (API, web app, shared core).",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "api": "bun run --cwd apps/api api",
+    "api:dev": "bun run --cwd apps/api api:dev",
+    "worker": "bun run --cwd apps/api worker",
+    "web": "bun run --cwd apps/web start",
+    "web:export": "bun run --cwd apps/web export",
+    "test:hygiene": "bun test ./test/",
+    "test": "bun run test:hygiene && bun run --cwd packages/core test && bun run --cwd apps/api test && bun run --cwd apps/web test",
+    "test:api": "bun run --cwd apps/api test",
+    "test:core": "bun run --cwd packages/core test",
+    "test:web": "bun run --cwd apps/web test",
+    "test:e2e": "bun run --cwd apps/web test:e2e",
+    "test:live": "bun run --cwd apps/api test:live",
+    "test:lag": "bun run --cwd apps/api test:lag",
+    "test:narration": "bun run --cwd apps/api test:narration",
+    "test:publication-watch": "bun run --cwd apps/api test:publication-watch",
+    "typecheck": "bun run --cwd packages/core typecheck && bun run --cwd packages/ui typecheck && bun run --cwd apps/api typecheck && bun run --cwd apps/web typecheck",
+    "lint": "bunx biome check",
+    "lint:fix": "bunx biome check --write",
+    "docker:up": "docker compose up --build",
+    "ml": "cd apps/ml && uv run wattsteer-ml",
+    "ml:lint": "cd apps/ml && uv run ruff check . && uv run ruff format --check .",
+    "ml:fix": "cd apps/ml && uv run ruff check --fix . && uv run ruff format .",
+    "ml:typecheck": "cd apps/ml && uv run mypy",
+    "ml:test": "cd apps/ml && uv run pytest",
+    "ml:test:scale": "cd apps/ml && WATTSTEER_SCALE_TESTS=1 uv run pytest",
+    "ml:test:db": "cd apps/api && DATABASE_URL=postgres://postgres:wattsteer@localhost:5434/wattsteer bun run db:migrate && cd ../ml && WATTSTEER_TEST_DATABASE_URL=postgres://postgres:wattsteer@localhost:5434/wattsteer uv run pytest",
+    "ml:sync": "cd apps/ml && uv sync",
+    "preflight": "bun run scripts/preflight-base.ts",
+    "postinstall": "sh -c 'if [ -f scripts/install-hooks.ts ]; then bun run scripts/install-hooks.ts; fi'",
+    "check": "bun run typecheck && bun run lint && bun run test",
+    "check:ml": "bun run ml:lint && bun run ml:typecheck && bun run ml:test",
+    "check:all": "bun run check && bun run check:ml"
+  },
+  "overrides": {
+    "@sinclair/typebox": "0.34.49"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.16",
+    "@wattsteer/core": "workspace:*",
+    "railway": "^3.11.0"
+  }
+}

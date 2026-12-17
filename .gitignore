@@ -1,0 +1,43 @@
+node_modules/
+dist/
+output/
+*.log
+.DS_Store
+.cloak-profile/
+.env
+.env.*
+!.env.example
+.clauge-worktrees/
+
+# Expo / web
+.expo/
+expo-env.d.ts
+apps/web/dist/
+
+# Python (apps/ml) — uv.lock is committed; the venv and caches are not.
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Playwright
+test-results/
+playwright-report/
+
+# apps/rag: raw corpus and evaluation output, both reproducible
+.rag-store/
+apps/rag/eval/last-run.json
+# Same convention: an eval run's output is evidence for a decision, and the
+# decision records the numbers. `docs/rag/decisions.md` carries the 52 -> 59.
+apps/rag/eval/rerank-measurement.json
+
+# The packed corpus is built where it is installed, not carried in git.
+apps/rag/seed/*.jsonl.gz
+
+# Pitch: os arquivos de entrega são gerados por docs/pitch/gerar.sh, não carregados no git.
+docs/pitch/WattSteer-Pitch-*.pptx
+docs/pitch/WattSteer-Pitch-*.mp4
+docs/pitch/WattSteer-Pitch-*.pdf
+docs/pitch/__pycache__/
